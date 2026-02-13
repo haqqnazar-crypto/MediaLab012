@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediaLab — Мектеп Үні | Жастардың ұлттық медиа платформасы</title>
+    <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAACcSURBVHgB7ZbBDcAgDAPzQhmB/Uf4f4SRmKG3qlIVJTgJEWc4cQAAAACwBxF5isjbzJ7M7Pr+ERERERER0T8RkauI3M3sYWZXERERERHRvxCRm4g8zOxhZlcREREREdG/EJGbiDzN7GlmVxERERER0b8QkZuIPM3saWZXERERERHRvxCRq4g8zOxhZlcREREREdG/+PABAAAAAADgD34BnFMaX6vqC6YAAAAASUVORK5CYII=">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,400&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #000000;
+            --white: #FFFFFF;
+            --gold: #C9A961;
+            --dark-gray: #1A1A1A;
+            --light-gray: #F5F5F5;
+            --signal-red: #E63946;
+            --blue: #4A90E2;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: var(--black);
+            background: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 4rem);
+        }
+
+        h2 {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+        }
+
+        h3 {
+            font-size: clamp(1.25rem, 3vw, 1.75rem);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            color: var(--black);
+        }
+
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+        }
+
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--black);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .lang-toggle {
+            background: none;
+            border: 1px solid var(--black);
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            border-radius: 4px;
+        }
+
+        .lang-toggle:hover {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(0,0,0,0.9) 0%, rgba(26,26,26,0.95) 100%),
+                        url('https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+            margin-top: 70px;
+        }
+
+        .sound-wave {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0.15;
+        }
+
+        .wave-line {
+            position: absolute;
+            width: 3px;
+            background: var(--gold);
+            bottom: 0;
+            animation: wave 2s ease-in-out infinite;
+            border-radius: 2px;
+        }
+
+        @keyframes wave {
+            0%, 100% { height: 20%; opacity: 0.5; }
+            50% { height: 80%; opacity: 1; }
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            padding: 2rem;
+            text-align: center;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            margin-bottom: 1rem;
+            font-size: clamp(2rem, 6vw, 4.5rem);
+            text-shadow: 2px 2px 20px rgba(0,0,0,0.5);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.25rem, 3vw, 2rem);
+            color: var(--gold);
+            margin-bottom: 3rem;
+            font-weight: 600;
+            text-shadow: 1px 1px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            border-radius: 4px;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .btn-primary:hover {
+            background: #B89551;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(201, 169, 97, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--black);
+        }
+
+        .live-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--signal-red);
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            margin-bottom: 1.5rem;
+            animation: pulse 2s infinite;
+            font-weight: 600;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+
+        .live-dot {
+            width: 10px;
+            height: 10px;
+            background: var(--white);
+            border-radius: 50%;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translate(-50%, 0); }
+            50% { transform: translate(-50%, 10px); }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Latest Headlines */
+        .headlines-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .article-card {
+            background: var(--white);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+            border-radius: 8px;
+        }
+
+        .article-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .article-featured {
+            grid-column: 1 / -1;
+        }
+
+        .article-featured .article-image {
+            height: 400px;
+        }
+
+        .article-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: filter 0.3s;
+        }
+
+        .article-card:hover .article-image {
+            filter: brightness(1.1);
+        }
+
+        .article-content {
+            padding: 1.5rem;
+        }
+
+        .article-category {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--black);
+            padding: 0.35rem 0.85rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-radius: 3px;
+        }
+
+        .article-title {
+            font-size: 1.4rem;
+            margin-bottom: 0.75rem;
+            line-height: 1.3;
+        }
+
+        .article-excerpt {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .article-meta {
+            display: flex;
+            gap: 1rem;
+            color: #999;
+            font-size: 0.9rem;
+            align-items: center;
+        }
+
+        .author-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .author-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--light-gray);
+        }
+
+        /* Media Directions */
+        .directions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .direction-card {
+            background: var(--black);
+            color: var(--white);
+            padding: 3rem 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        .direction-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .direction-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .direction-card:hover {
+            transform: translateY(-12px);
+            background: var(--dark-gray);
+            box-shadow: 0 20px 50px rgba(201, 169, 97, 0.3);
+        }
+
+        .direction-icon {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            filter: drop-shadow(0 4px 10px rgba(201, 169, 97, 0.3));
+        }
+
+        .direction-title {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .direction-tagline {
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .direction-desc {
+            margin-bottom: 2rem;
+            line-height: 1.7;
+            opacity: 0.9;
+        }
+
+        /* Audio Player */
+        .audio-section {
+            background: linear-gradient(135deg, var(--dark-gray) 0%, var(--black) 100%);
+            color: var(--white);
+            padding: 4rem 2rem;
+            border-radius: 12px;
+            margin: 3rem 0;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .player-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .now-playing {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .host-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold) 0%, #B89551 100%);
+            border: 3px solid rgba(255,255,255,0.2);
+        }
+
+        .player-controls {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .play-btn {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: var(--gold);
+            border: none;
+            cursor: pointer;
+            font-size: 1.8rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(201, 169, 97, 0.4);
+        }
+
+        .play-btn:hover {
+            transform: scale(1.15);
+            box-shadow: 0 8px 25px rgba(201, 169, 97, 0.6);
+        }
+
+        .waveform {
+            width: 100%;
+            height: 100px;
+            background: rgba(201, 169, 97, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .wave-bar {
+            width: 4px;
+            background: var(--gold);
+            border-radius: 2px;
+            animation: waveAnimation 1.2s ease-in-out infinite;
+        }
+
+        @keyframes waveAnimation {
+            0%, 100% { height: 25px; opacity: 0.5; }
+            50% { height: 70px; opacity: 1; }
+        }
+
+        /* Impact Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2.5rem;
+            text-align: center;
+        }
+
+        .stat-card {
+            padding: 2.5rem 1.5rem;
+            background: var(--white);
+            border-radius: 8px;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .stat-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: #666;
+            font-weight: 500;
+        }
+
+        /* Join CTA */
+        .join-cta {
+            background: var(--light-gray);
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .join-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 3rem;
+            max-width: 1100px;
+            margin: 3rem auto 0;
+        }
+
+        .join-card {
+            background: var(--white);
+            padding: 3rem 2rem;
+            border-left: 5px solid var(--gold);
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+
+        .join-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .join-card h3 {
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+
+        .join-card ul {
+            list-style: none;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .join-card li {
+            padding: 0.75rem 0;
+            padding-left: 2rem;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .join-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        /* Gallery Section */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            cursor: pointer;
+            aspect-ratio: 4/3;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 1.5rem;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        /* Partners */
+        .partners-scroll {
+            overflow: hidden;
+            background: var(--light-gray);
+            padding: 3rem 0;
+            border-radius: 8px;
+        }
+
+        .partners-track {
+            display: flex;
+            gap: 4rem;
+            animation: scroll 40s linear infinite;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .partner-logo {
+            min-width: 180px;
+            height: 80px;
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-gray);
+            font-weight: 700;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .partner-logo:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--black);
+            color: var(--white);
+            padding: 5rem 2rem 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto 3rem;
+        }
+
+        .footer-column h4 {
+            margin-bottom: 1.5rem;
+            color: var(--gold);
+            font-size: 1.2rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            display: block;
+            padding: 0.5rem 0;
+            transition: all 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--dark-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: var(--white);
+            font-size: 1.3rem;
+        }
+
+        .social-icon:hover {
+            background: var(--gold);
+            color: var(--black);
+            transform: translateY(-3px);
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 0.9rem;
+            border: 1px solid var(--dark-gray);
+            background: var(--dark-gray);
+            color: var(--white);
+            border-radius: 4px;
+        }
+
+        .newsletter-form input::placeholder {
+            color: rgba(255,255,255,0.5);
+        }
+
+        .newsletter-form button {
+            background: var(--gold);
+            color: var(--black);
+            border: none;
+            padding: 0.9rem 2rem;
+            cursor: pointer;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .newsletter-form button:hover {
+            background: #B89551;
+            transform: translateX(3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--dark-gray);
+            padding-top: 2rem;
+            text-align: center;
+            color: #999;
+        }
+
+        .footer-bottom a {
+            color: #999;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-bottom a:hover {
+            color: var(--gold);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            section {
+                padding: 3rem 1.5rem;
+            }
+
+            .headlines-grid,
+            .directions-grid,
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .article-featured {
+                grid-column: 1;
+            }
+
+            .article-featured .article-image {
+                height: 250px;
+            }
+
+            .player-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .stat-number {
+                font-size: 3rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%234A90E2'/%3E%3Cpath d='M35 40h10v30h-10z M55 35h10v35h-10z' fill='white'/%3E%3Ccircle cx='40' cy='35' r='5' fill='%23C9A961'/%3E%3C/svg%3E" alt="MediaLab Logo" class="logo-img">
+                <span class="logo-text">MediaLab</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#about">Біз туралы</a></li>
+                <li><a href="#directions">Медиа бағыттар</a></li>
+                <li><a href="#articles">Мақалалар</a></li>
+                <li><a href="#training">Оқыту</a></li>
+                <li><a href="#join">Қосылу</a></li>
+                <li><a href="#contact">Байланыс</a></li>
+            </ul>
+            <button class="lang-toggle">РУС</button>
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="sound-wave">
+            <div class="wave-line" style="left: 10%; animation-delay: 0s;"></div>
+            <div class="wave-line" style="left: 18%; animation-delay: 0.1s;"></div>
+            <div class="wave-line" style="left: 26%; animation-delay: 0.2s;"></div>
+            <div class="wave-line" style="left: 34%; animation-delay: 0.3s;"></div>
+            <div class="wave-line" style="left: 42%; animation-delay: 0.4s;"></div>
+            <div class="wave-line" style="left: 50%; animation-delay: 0.5s;"></div>
+            <div class="wave-line" style="left: 58%; animation-delay: 0.6s;"></div>
+            <div class="wave-line" style="left: 66%; animation-delay: 0.7s;"></div>
+            <div class="wave-line" style="left: 74%; animation-delay: 0.8s;"></div>
+            <div class="wave-line" style="left: 82%; animation-delay: 0.9s;"></div>
+            <div class="wave-line" style="left: 90%; animation-delay: 1s;"></div>
+        </div>
+        
+        <div class="hero-content">
+            <div class="live-badge">
+                <span class="live-dot"></span>
+                ТІРІ ЭФИР
+            </div>
+            <h1>Дауысы жоқ мектеп — бұл жай ғана ғимарат</h1>
+            <p class="hero-subtitle">MediaLab — мұнда болашақ дыбысталады!</p>
+            <div class="hero-buttons">
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSd3ymxo_z2I08ur5Tjk1oJppFtjmbbIkBLLLqjsyD7FyLGpUQ/viewform" class="btn btn-primary" target="_blank">Бізге қосыл</a>
+                <a href="#audio" class="btn btn-secondary">Тірі эфир</a>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <svg width="30" height="50" viewBox="0 0 30 50">
+                <rect x="5" y="5" width="20" height="40" rx="10" fill="none" stroke="white" stroke-width="2"/>
+                <circle cx="15" cy="15" r="3" fill="white">
+                    <animate attributeName="cy" from="15" to="35" dur="1.5s" repeatCount="indefinite"/>
+                </circle>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Latest Headlines -->
+    <section id="articles">
+        <div class="section-header">
+            <h2>Соңғы жаңалықтар</h2>
+            <p>Біздің студенттер жазған шындық</p>
+        </div>
+
+        <div class="headlines-grid">
+            <article class="article-card article-featured">
+                <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1200&q=80" alt="Студенттер журналистикамен айналысуда" class="article-image">
+                <div class="article-content">
+                    <span class="article-category">Тергеу</span>
+                    <h3 class="article-title">Балқаштың экологиялық болашағы: студенттердің көзқарасы</h3>
+                    <p class="article-excerpt">Біз қаламыздың экологиялық проблемаларын зерттедік және жергілікті шешімдер ұсындық. Ерекше назар Балқаш көліне аударылды...</p>
+                    <div class="article-meta">
+                        <div class="author-info">
+                            <div class="author-avatar"></div>
+                            <span>Айгерім Нұрғалиева</span>
+                        </div>
+                        <span>•</span>
+                        <span>5 мин оқу</span>
+                        <span>•</span>
+                        <span>Бүгін</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="article-card">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&q=80" alt="Студенттер топпен жұмыс істеуде" class="article-image">
+                <div class="article-content">
+                    <span class="article-category">Білім</span>
+                    <h3 class="article-title">Медиа сауаттылық неге маңызды?</h3>
+                    <p class="article-excerpt">Қазіргі заманда ақпараттық ағын өте көп. Шындықты жалғаннан ажырата білу...</p>
+                    <div class="article-meta">
+                        <span>Ерлан Қасымов</span>
+                        <span>•</span>
+                        <span>3 мин</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="article-card">
+                <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=800&q=80" alt="Кітапхана" class="article-image">
+                <div class="article-content">
+                    <span class="article-category">Мәдениет</span>
+                    <h3 class="article-title">Ахмет Байтұрсынұлы мұрасы</h3>
+                    <p class="article-excerpt">Қазақ журналистикасының атасы туралы және оның біз үшін маңызы...</p>
+                    <div class="article-meta">
+                        <span>Дана Әмірова</span>
+                        <span>•</span>
+                        <span>4 мін</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="article-card">
+                <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=800&q=80" alt="Жастар талқылауда" class="article-image">
+                <div class="article-content">
+                    <span class="article-category">Пікір</span>
+                    <h3 class="article-title">Жастар дауысы саясатта</h3>
+                    <p class="article-excerpt">Біз өз пікірімізді қалай білдіре аламыз және неге бұл маңызды...</p>
+                    <div class="article-meta">
+                        <span>Асан Жұмабаев</span>
+                        <span>•</span>
+                        <span>6 мин</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="article-card">
+                <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800&q=80" alt="Студент оқуда" class="article-image">
+                <div class="article-content">
+                    <span class="article-category">Технология</span>
+                    <h3 class="article-title">Цифрлық дәуірдегі журналистика</h3>
+                    <p class="article-excerpt">Әлеуметтік желілер журналистиканы қалай өзгертті...</p>
+                    <div class="article-meta">
+                        <span>Бекзат Сәрсенов</span>
+                        <span>•</span>
+                        <span>5 мин</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="article-card">
+                <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=800&q=80" alt="Журналист жұмыста" class="article-image">
+                <div class="article-content">
+                    <span class="article-category">Сұхбат</span>
+                    <h3 class="article-title">Біздің алғашқы түлектер</h3>
+                    <p class="article-excerpt">MediaLab-тың алғашқы түлектері өз жолдарын бөліседі...</p>
+                    <div class="article-meta">
+                        <span>Салтанат Өмірзақ</span>
+                        <span>•</span>
+                        <span>7 мин</span>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Audio Player Section -->
+    <section id="audio">
+        <div class="audio-section">
+            <div class="player-header">
+                <div>
+                    <h2>Қазір MediaLab FM-де</h2>
+                    <p style="color: var(--gold); margin-top: 0.5rem; font-size: 1.2rem;">Таңғы Дауыс — Күнделікті жаңалықтар</p>
+                </div>
+                <div class="now-playing">
+                    <div class="host-avatar"></div>
+                    <div>
+                        <strong style="font-size: 1.1rem;">Жүргізуші:</strong> Сәуле Мұратова<br>
+                        <small style="color: #999;">🔴 Тыңдаушылар: 127</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="waveform">
+                <div class="wave-bar" style="animation-delay: 0s;"></div>
+                <div class="wave-bar" style="animation-delay: 0.1s;"></div>
+                <div class="wave-bar" style="animation-delay: 0.2s;"></div>
+                <div class="wave-bar" style="animation-delay: 0.3s;"></div>
+                <div class="wave-bar" style="animation-delay: 0.4s;"></div>
+                <div class="wave-bar" style="animation-delay: 0.5s;"></div>
+                <div class="wave-bar" style="animation-delay: 0.6s;"></div>
+                <div class="wave-bar" style="animation-delay: 0.7s;"></div>
+                <div class="wave-bar" style="animation-delay: 0.8s;"></div>
+                <div class="wave-bar" style="animation-delay: 0.9s;"></div>
+                <div class="wave-bar" style="animation-delay: 1s;"></div>
+                <div class="wave-bar" style="animation-delay: 1.1s;"></div>
+                <div class="wave-bar" style="animation-delay: 1.2s;"></div>
+                <div class="wave-bar" style="animation-delay: 1.3s;"></div>
+                <div class="wave-bar" style="animation-delay: 1.4s;"></div>
+            </div>
+
+            <div class="player-controls">
+                <button class="play-btn" onclick="this.textContent = this.textContent === '▶' ? '⏸' : '▶'">▶</button>
+            </div>
+
+            <div style="margin-top: 2rem; padding: 1.5rem; background: rgba(0,0,0,0.3); border-radius: 8px;">
+                <h4 style="margin-bottom: 1rem; color: var(--gold);">Келесі эфирлер:</h4>
+                <div style="display: grid; gap: 0.75rem; font-size: 0.95rem;">
+                    <div>14:00 — Теңдестік (Әлеуметтік мәселелер)</div>
+                    <div>16:30 — Мектеп Шеңбері (Студенттік пікірталас)</div>
+                    <div>18:00 — Балқаш Әңгімелері (Podcast)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Media Directions -->
+    <section id="directions">
+        <div class="section-header">
+            <h2>Біздің бағыттар</h2>
+            <p>Үш негізгі медиа платформа</p>
+        </div>
+
+        <div class="directions-grid">
+            <div class="direction-card">
+                <div class="direction-icon">🎙️</div>
+                <h3 class="direction-title">MediaLab FM</h3>
+                <p class="direction-tagline">Біздің дауысымыз — радиода</p>
+                <p class="direction-desc">Тірі эфир, подкасттар және аудио хикаялар. Студенттер жүргізетін кәсіби радио. Күнделікті жаңалықтар, сұхбаттар және әлеуметтік бағдарламалар.</p>
+                <a href="#audio" class="btn btn-primary">Тыңдаңыз</a>
+            </div>
+
+            <div class="direction-card">
+                <div class="direction-icon">📰</div>
+                <h3 class="direction-title">Газет "Мектеп Үні"</h3>
+                <p class="direction-tagline">Әр апта — жаңа шындық</p>
+                <p class="direction-desc">Цифрлық және басылым форматта студенттік журналистика. Тергеу, пікір, сұхбат, фото-эссе. Кәсіби редакциялық стандарттар.</p>
+                <a href="#articles" class="btn btn-primary">Оқыңыз</a>
+            </div>
+
+            <div class="direction-card">
+                <div class="direction-icon">📱</div>
+                <h3 class="direction-title">Әлеуметтік медиа зертханасы</h3>
+                <p class="direction-tagline">Әлеуметтік медиа — біздің құрал</p>
+                <p class="direction-desc">Instagram, YouTube, TikTok стратегиясы. Контент жасау, SMM, визуалды хикаялар және цифрлық сауаттылық тренингтері.</p>
+                <a href="#" class="btn btn-primary">Көріңіз</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="training">
+        <div class="section-header">
+            <h2>Біздің жұмыс</h2>
+            <p>MediaLab-тың күнделікті өмірі</p>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=800&q=80" alt="Студенттер жұмыста">
+                <div class="gallery-overlay">
+                    <h4>Редакциялық кеңес</h4>
+                    <p>Апталық жоспарлау</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1590650153855-d9e808231d41?w=800&q=80" alt="Подкаст жазу">
+                <div class="gallery-overlay">
+                    <h4>Подкаст студиясы</h4>
+                    <p>MediaLab FM эфирі</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&q=80" alt="Команда жұмыста">
+                <div class="gallery-overlay">
+                    <h4>Тергеу топтамасы</h4>
+                    <p>Фактілерді тексеру</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800&q=80" alt="Оқыту">
+                <div class="gallery-overlay">
+                    <h4>Журналистика мектебі</h4>
+                    <p>Жаңа студенттерді оқыту</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=800&q=80" alt="Фотография">
+                <div class="gallery-overlay">
+                    <h4>Фото-журналистика</h4>
+                    <p>Визуалды хикая жасау</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?w=800&q=80" alt="Интервью">
+                <div class="gallery-overlay">
+                    <h4>Сұхбат алу</h4>
+                    <p>Далалық журналистика</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Stats -->
+    <section style="background: var(--light-gray);">
+        <div class="section-header">
+            <h2>Біздің әсер</h2>
+            <p>Сандармен MediaLab</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">150+</div>
+                <div class="stat-label">Оқытылған студент</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">300+</div>
+                <div class="stat-label">Жарияланған мақала</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">500+</div>
+                <div class="stat-label">Сағат аудио контент</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">12</div>
+                <div class="stat-label">Серіктес мектеп</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Join CTA -->
+    <section id="join" class="join-cta">
+        <h2>Бізге қосыл</h2>
+        <p style="font-size: 1.2rem; max-width: 700px; margin: 1rem auto 0; line-height: 1.7;">Дауысыңды табу үшін, кәсіби журналист болу үшін, өз мектебіңнің медиасын құру үшін</p>
+
+        <div class="join-grid">
+            <div class="join-card">
+                <h3>Журналист бол</h3>
+                <ul>
+                    <li>Тегін кәсіби оқыту бағдарламасы</li>
+                    <li>Тәжірибелі ментордың қолдауы</li>
+                    <li>Портфолио құру мүмкіндігі</li>
+                    <li>Ұлттық танылым алу</li>
+                    <li>Университетке түсу артықшылығы</li>
+                    <li>Практикалық дағдылар игеру</li>
+                </ul>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSd3ymxo_z2I08ur5Tjk1oJppFtjmbbIkBLLLqjsyD7FyLGpUQ/viewform" class="btn btn-primary" target="_blank">Өтінім беру</a>
+            </div>
+
+            <div class="join-card">
+                <h3>Мұғалімдерге</h3>
+                <ul>
+                    <li>Дайын оқу жоспарлары</li>
+                    <li>Интерактивті сабақ материалдары</li>
+                    <li>Кәсіби даму семинарлары</li>
+                    <li>Медиа сауаттылық құралдары</li>
+                    <li>Ұлттық қолдау желісі</li>
+                    <li>Тегін консультациялар</li>
+                </ul>
+                <a href="#contact" class="btn btn-primary">Ресурстар алу</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners -->
+    <section id="about">
+        <div class="section-header">
+            <h2>Бізбен бірге</h2>
+            <p>Серіктестер және қолдаушылар</p>
+        </div>
+
+        <div class="partners-scroll">
+            <div class="partners-track">
+                <div class="partner-logo">ҚАЗАҚСТАН БІЛІМ МИНИСТРЛІГІ</div>
+                <div class="partner-logo">UNESCO</div>
+                <div class="partner-logo">UNICEF</div>
+                <div class="partner-logo">НАЗАРБАЕВ УНИВЕРСИТЕТІ</div>
+                <div class="partner-logo">ҚР МӘДЕНИЕТ МИНИСТРЛІГІ</div>
+                <div class="partner-logo">GOOGLE NEWS INITIATIVE</div>
+                <div class="partner-logo">SOROS FOUNDATION</div>
+                <div class="partner-logo">ҚАЗАҚСТАН БІЛІМ МИНИСТРЛІГІ</div>
+                <div class="partner-logo">UNESCO</div>
+                <div class="partner-logo">UNICEF</div>
+                <div class="partner-logo">НАЗАРБАЕВ УНИВЕРСИТЕТІ</div>
+                <div class="partner-logo">ҚР МӘДЕНИЕТ МИНИСТРЛІГІ</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h4>MediaLab — Мектеп Үні</h4>
+                <p style="margin-top: 1rem; line-height: 1.7;">Қазақстанның бірінші жастар медиа платформасы. Студенттердің дауысын күшейтеміз, кәсіби журналистер дайындаймыз.</p>
+                <div class="social-links">
+                    <a href="#" class="social-icon" title="Facebook">📘</a>
+                    <a href="#" class="social-icon" title="Instagram">📷</a>
+                    <a href="#" class="social-icon" title="YouTube">▶️</a>
+                    <a href="#" class="social-icon" title="TikTok">🎵</a>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h4>Навигация</h4>
+                <ul class="footer-links">
+                    <li><a href="#about">Біз туралы</a></li>
+                    <li><a href="#directions">Медиа бағыттар</a></li>
+                    <li><a href="#articles">Мақалалар платформасы</a></li>
+                    <li><a href="#audio">MediaLab FM</a></li>
+                    <li><a href="#training">Оқыту орталығы</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Қосылу</h4>
+                <ul class="footer-links">
+                    <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSd3ymxo_z2I08ur5Tjk1oJppFtjmbbIkBLLLqjsyD7FyLGpUQ/viewform" target="_blank">Журналист бол</a></li>
+                    <li><a href="#">Мақала жіберу</a></li>
+                    <li><a href="#">Серіктес болу</a></li>
+                    <li><a href="#">Волонтер</a></li>
+                    <li><a href="#">Түлектер желісі</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Жаңалықтар жазылу</h4>
+                <p>Апталық дайджест пен эксклюзивті материалдар алыңыз</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Email мекенжайыңыз" required>
+                    <button type="submit">→</button>
+                </form>
+                <p style="margin-top: 1.5rem; font-size: 0.9rem; opacity: 0.7;">
+                    📍 Балқаш қ., №12 ЖОББМ<br>
+                    📧 medialab@school12.kz<br>
+                    📞 +7 (XXX) XXX-XX-XX
+                </p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 MediaLab — Мектеп Үні. Барлық құқықтар қорғалған.</p>
+            <p style="margin-top: 0.75rem;">
+                <a href="#">Құпиялық саясаты</a> • 
+                <a href="#">Пайдалану шарттары</a> • 
+                <a href="#">Редакциялық этика</a>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Animated counters
+        let countersAnimated = false;
+        const animateCounters = () => {
+            if (countersAnimated) return;
+            countersAnimated = true;
+            
+            const counters = document.querySelectorAll('.stat-number');
+            counters.forEach(counter => {
+                const text = counter.textContent;
+                const target = parseInt(text);
+                let current = 0;
+                const increment = target / 60;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        counter.textContent = target + '+';
+                        clearInterval(timer);
+                    } else {
+                        counter.textContent = Math.floor(current) + '+';
+                    }
+                }, 25);
+            });
+        };
+
+        // Intersection Observer for animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    if (entry.target.classList.contains('stats-grid')) {
+                        animateCounters();
+                    }
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        // Observe sections
+        document.querySelectorAll('.stats-grid, .article-card, .direction-card, .gallery-item').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Newsletter form
+        document.querySelector('.newsletter-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Рахмет! Сіз жаңалықтар жазылуына қосылдыңыз.');
+            this.reset();
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenuBtn.addEventListener('click', function() {
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        });
+    </script>
+</body>
+</html>
